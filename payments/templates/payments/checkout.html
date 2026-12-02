@@ -1,0 +1,9 @@
+<h1>EZ Ledger Sandbox</h1>
+<p>***Simulated Checkout***</p>
+
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Record demo payment</button>
+</form>
