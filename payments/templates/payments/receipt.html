@@ -1,0 +1,8 @@
+<h1>EZ Ledger Sandbox</h1>
+<p>***Simulated Payment Receipt***</p>
+
+<p>Payment #{{ payment.pk }}</p>
+<p>Merchant: {{ payment.merchant_name }}</p>
+<p>Amount: ${{ amount_usd }}</p>
+
+<a href="{% url 'checkout' %}">Back to checkout</a>
