@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from payments.views import checkout, receipt, request_refund, refund_queue
+from payments.views import checkout, receipt, request_refund, refund_queue, refund_detail
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -24,4 +24,5 @@ urlpatterns = [
     path("payments/<int:payment_id>/receipt/", receipt, name="receipt"),
     path("payments/<int:payment_id>/refund/", request_refund, name="request_refund"),
     path("refunds/", refund_queue, name="refund_queue"),
+    path("refunds/<int:claim_id>/", refund_detail, name="refund_detail"),
 ]

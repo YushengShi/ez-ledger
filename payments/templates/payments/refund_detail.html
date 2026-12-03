@@ -1,0 +1,10 @@
+<h1>Refund Claim #{{ claim.pk }}</h1>
+
+<p>Merchant: {{ claim.payment.merchant_name }}</p>
+<p>Status: {{ claim.get_status_display }}</p>
+<p>Reason: {{ claim.reason }}</p>
+
+<a href="{% url 'receipt' payment_id=claim.payment_id %}">
+    View payment #{{ claim.payment_id }}
+</a>
+<a href="{% url 'refund_queue' %}">Back to refund queue</a>

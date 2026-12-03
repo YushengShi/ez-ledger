@@ -50,3 +50,10 @@ def refund_queue(request):
         .order_by("created_at","pk")
     )
     return render(request, "payments/refund_queue.html", {"claims": claims})
+
+def refund_detail(request, claim_id):
+    claim = get_object_or_404(
+        RefundRequest.objects.select_related("payment"),
+        pk=claim_id,
+    )
+    return render(request, "payments/refund_detail.html", {"claim": claim})

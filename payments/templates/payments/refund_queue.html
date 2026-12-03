@@ -4,7 +4,7 @@
 <ul>
     {% for claim in claims %}
     <li>
-        Claim #{{ claim.pk }} &middot; {{ claim.payment.merchant_name }}
+        <a href="{% url 'refund_detail' claim_id=claim.pk %}">Claim #{{ claim.pk }}</a> &middot; {{ claim.payment.merchant_name }}
         <a href="{% url 'receipt' payment_id=claim.payment_id %}">
             View payment #{{ claim.payment_id }}
         </a>
