@@ -1,0 +1,16 @@
+<h1>EZ Ledger Sandbox</h1>
+<h2>Pending refund requests</h2>
+
+<ul>
+    {% for claim in claims %}
+    <li>
+        Claim #{{ claim.pk }} &middot; {{ claim.payment.merchant_name }}
+        <a href="{% url 'receipt' payment_id=claim.payment_id %}">
+            View payment #{{ claim.payment_id }}
+        </a>
+        <p>{{ claim.reason }}</p>
+    </li>
+    {% empty %}
+    <li>No pending refund requests.</li>
+    {% endfor %}
+</ul>

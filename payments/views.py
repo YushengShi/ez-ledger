@@ -41,3 +41,12 @@ def request_refund(request, payment_id):
         "payment": payment,
         "form": form,
     })
+
+def refund_queue(request):
+    claims = (
+        RefundRequest.objects
+        .filter(status=RefundRequest.Status.PENDING)
+        .select_related("payment")
+        .order_by("created_at","pk")
+    )
+    return render(request, "payments/refund_queue.html", {"claims": claims})
