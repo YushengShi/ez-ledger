@@ -10,3 +10,10 @@ class CheckoutForm(forms.Form):
         max_digits=9,
         decimal_places=2,
     )
+
+class RefundRequestForm(forms.Form):
+    reason = forms.CharField(
+        label="Why are you requesting a refund?",
+        max_length=250,
+        widget=forms.Textarea(attrs={"rows": 3}),
+    )

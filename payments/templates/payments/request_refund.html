@@ -1,0 +1,8 @@
+<h1>Request a simulated refund</h1>
+<p>Payment #{{ payment.pk }} · {{ payment.merchant_name }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit refund request</button>
+</form>

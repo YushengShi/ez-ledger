@@ -5,4 +5,5 @@
 <p>Merchant: {{ payment.merchant_name }}</p>
 <p>Amount: ${{ amount_usd }}</p>
 
+<a href="{% url 'request_refund' payment_id=payment.pk %}">Request refund</a>
 <a href="{% url 'checkout' %}">Back to checkout</a>
