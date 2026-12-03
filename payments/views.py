@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import CheckoutForm
-from .models import Payment
+from .forms import CheckoutForm, RefundRequestForm
+from .models import Payment, RefundRequest
 # Create your views here.
 
 def checkout(request):
@@ -22,4 +22,22 @@ def receipt(request, payment_id):
     return render(request, "payments/receipt.html", {
         "payment": payment,
         "amount_usd": f"{dollars}.{cents:02d}",
+    })
+
+def request_refund(request, payment_id):
+    payment = get_object_or_404(Payment, pk=payment_id)
+
+    if request.method == "POST":
+        form = RefundRequestForm(request.POST)
+        if form.is_valid():
+            RefundRequest.objects.create(
+                payment=payment,
+                reason=form.cleaned_data["reason"],
+            )
+            return redirect("receipt", payment_id=payment.pk)
+    else:
+        form = RefundRequestForm()
+    return render(request, "payments/request_refund.html", {
+        "payment": payment,
+        "form": form,
     })
