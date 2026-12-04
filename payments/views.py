@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_POST
+from django.db import IntegrityError, transaction
+from django.contrib import messages
 from .forms import CheckoutForm, RefundRequestForm
-from .models import Payment, RefundRequest
+from .models import Payment, RefundRequest, Refund
 # Create your views here.
 
 def checkout(request):
@@ -41,3 +44,51 @@ def request_refund(request, payment_id):
         "payment": payment,
         "form": form,
     })
+
+def refund_queue(request):
+    claims = (
+        RefundRequest.objects
+        .filter(status=RefundRequest.Status.PENDING)
+        .select_related("payment")
+        .order_by("created_at","pk")
+    )
+    return render(request, "payments/refund_queue.html", {"claims": claims})
+
+def refund_detail(request, claim_id):
+    claim = get_object_or_404(
+        RefundRequest.objects.select_related("payment"),
+        pk=claim_id,
+    )
+    return render(request, "payments/refund_detail.html", {"claim": claim})
+
+@require_POST
+def reject_refund(request, claim_id):
+    claim = get_object_or_404(RefundRequest, pk=claim_id)
+
+    RefundRequest.objects.filter(
+        pk=claim.pk,
+        status=RefundRequest.Status.PENDING
+    ).update(status=RefundRequest.Status.REJECTED)
+
+    return redirect("refund_detail", claim_id=claim.pk)
+
+@require_POST
+def approve_refund(request, claim_id):
+    claim = get_object_or_404(RefundRequest, pk=claim_id)
+
+    try:
+        with transaction.atomic():
+            updated = RefundRequest.objects.filter(
+                pk=claim.pk,
+                status=RefundRequest.Status.PENDING,
+            ).update(status=RefundRequest.Status.APPROVED)
+
+            if updated:
+                Refund.objects.create(payment_id=claim.payment_id)
+    except IntegrityError:
+        if not Refund.objects.filter(payment_id=claim.payment_id).exists():
+            raise
+        messages.warning(request, "This payment already has a simulated refund.")
+        # The payment already has a refund. The claim update was rolled back.
+    
+    return redirect("refund_detail", claim_id=claim.pk)

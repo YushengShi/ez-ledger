@@ -32,3 +32,13 @@ class RefundRequest(models.Model):
         default=Status.PENDING,
     )
     created_at = models.DateTimeField(auto_now_add=True)
+
+"""Record a full simulated refund, with at most one per payment."""
+class Refund(models.Model):
+    # Enforce one issued refund per payment even if two approvals race.
+    payment = models.OneToOneField(
+        Payment,
+        on_delete=models.PROTECT,
+        related_name="refund",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
