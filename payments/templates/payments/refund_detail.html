@@ -1,5 +1,9 @@
 <h1>Refund Claim #{{ claim.pk }}</h1>
-
+{% for message in messages %}
+  <p role="status">
+    {{ message }}
+  </p>
+{% endfor %}
 <p>Merchant: {{ claim.payment.merchant_name }}</p>
 <p>Status: {{ claim.get_status_display }}</p>
 <p>Reason: {{ claim.reason }}</p>
@@ -7,6 +11,10 @@
     <form method="post" action="{% url 'reject_refund' claim_id=claim.pk %}">
         {% csrf_token %}
         <button type="submit">Reject claim</button>
+    </form>
+    <form method="post" action="{% url 'approve_refund' claim_id=claim.pk %}">
+        {% csrf_token %}
+        <button type="submit">Approve simulated refund</button>
     </form>
 {% endif %}
 
