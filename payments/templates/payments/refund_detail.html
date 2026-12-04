@@ -3,6 +3,12 @@
 <p>Merchant: {{ claim.payment.merchant_name }}</p>
 <p>Status: {{ claim.get_status_display }}</p>
 <p>Reason: {{ claim.reason }}</p>
+{% if claim.status == "pending" %}
+    <form method="post" action="{% url 'reject_refund' claim_id=claim.pk %}">
+        {% csrf_token %}
+        <button type="submit">Reject claim</button>
+    </form>
+{% endif %}
 
 <a href="{% url 'receipt' payment_id=claim.payment_id %}">
     View payment #{{ claim.payment_id }}

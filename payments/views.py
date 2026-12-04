@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_POST
 from .forms import CheckoutForm, RefundRequestForm
 from .models import Payment, RefundRequest
 # Create your views here.
@@ -57,3 +58,14 @@ def refund_detail(request, claim_id):
         pk=claim_id,
     )
     return render(request, "payments/refund_detail.html", {"claim": claim})
+
+@require_POST
+def reject_refund(request, claim_id):
+    claim = get_object_or_404(RefundRequest, pk=claim_id)
+
+    RefundRequest.objects.filter(
+        pk=claim.pk,
+        status=RefundRequest.Status.PENDING
+    ).update(status=RefundRequest.Status.REJECTED)
+
+    return redirect("refund_detail", claim_id=claim.pk)
