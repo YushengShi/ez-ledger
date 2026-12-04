@@ -11,10 +11,15 @@ def features(claim):
         int(claim["merchant_outage"]),
     ]
 
-def report(name, ranked_claims):
-    reviewed = ranked_claims[:10]
+def report(name, ranked_claims, review_limit, total_abuse):
+    reviewed = ranked_claims[:review_limit]
     abuse_found = sum(int(claim["is_abuse"]) for claim in reviewed)
-    print(f"{name}: {abuse_found} abuse cases in {len(reviewed)} reviews")
+    legitimate_reviewed = len(reviewed) - abuse_found
+
+    print(
+        f"{name}: caught {abuse_found}/{total_abuse} abuse cases, "
+        f"reviewed {legitimate_reviewed} legitimate cases"
+    )
 
 def main():
     csv_path = Path(__file__).with_name("synthetic_claims.csv")
@@ -40,9 +45,15 @@ def main():
 
     print(f"Training claims: {len(train_claims)}")
     print(f"Held-out claims: {len(test_claims)}")
-    report("Oldest first", test_claims)
-    report("Handwritten rule", sorted(test_claims, key=risk_score, reverse=True))
-    report("Logistic regression", model_ranked)
+    
+    rule_ranked = sorted(test_claims, key=risk_score, reverse=True)
+    total_abuse = sum(int(claim["is_abuse"]) for claim in test_claims)
+
+    for review_limit in (5, 10, 20):
+        print(f"\nReview budget: {review_limit}")
+        report("Oldest first", test_claims, review_limit, total_abuse)
+        report("Handwritten rule", rule_ranked, review_limit, total_abuse)
+        report("Logistic regression", model_ranked, review_limit, total_abuse)
 
 if __name__ == "__main__":
     main()
