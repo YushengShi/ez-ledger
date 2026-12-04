@@ -36,6 +36,9 @@ def main():
         [features(claim) for claim in train_claims],
         [int(claim["is_abuse"]) for claim in train_claims],
     )
+    # see what the model learned
+    print("Prior claims weight:", model.coef_[0][0])
+    print("Merchant outage weight:", model.coef_[0][1])
 
     probabilities = model.predict_proba([features(claim) for claim in test_claims])
     abuse_column = list(model.classes_).index(1)
