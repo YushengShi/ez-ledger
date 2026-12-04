@@ -18,9 +18,9 @@ def summarize_evidence(packet):
     payment = packet["payment"]
     dollars, cents = divmod(payment["amount_cents"], 100)
 
-    return [
+    return (
         f'The customer gave this reason: "{claim["reason"]}" '
-        f'[{claim["evidence_id"]}].'
+        f'[{claim["evidence_id"]}]. '
         f'The recorded payment was ${dollars}.{cents:02d} '
         f'to {payment["merchant_name"]} [{payment["evidence_id"]}].'
-    ]
+    )

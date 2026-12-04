@@ -7,6 +7,8 @@
 <p>Merchant: {{ claim.payment.merchant_name }}</p>
 <p>Status: {{ claim.get_status_display }}</p>
 <p>Reason: {{ claim.reason }}</p>
+<h2>Investigation summary</h2>
+<p>{{ investigation_summary }}</p>
 {% if claim.status == "pending" %}
     <form method="post" action="{% url 'reject_refund' claim_id=claim.pk %}">
         {% csrf_token %}

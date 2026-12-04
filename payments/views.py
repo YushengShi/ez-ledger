@@ -4,6 +4,7 @@ from django.db import IntegrityError, transaction
 from django.contrib import messages
 from .forms import CheckoutForm, RefundRequestForm
 from .models import Payment, RefundRequest, Refund
+from .investigation import build_evidence_packet, summarize_evidence
 # Create your views here.
 
 def checkout(request):
@@ -59,7 +60,13 @@ def refund_detail(request, claim_id):
         RefundRequest.objects.select_related("payment"),
         pk=claim_id,
     )
-    return render(request, "payments/refund_detail.html", {"claim": claim})
+    packet = build_evidence_packet(claim)
+    summary = summarize_evidence(packet)
+
+    return render(request, "payments/refund_detail.html", {
+        "claim": claim,
+        "investigation_summary": summary,
+    })
 
 @require_POST
 def reject_refund(request, claim_id):
