@@ -1,0 +1,130 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #172536;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+.dashboard-header {
+    padding: 16px 24px;
+    background: #142437;
+    color: white;
+    font-weight: 700;
+}
+
+.claim-page {
+    width: min(1200px, calc(100% - 32px));
+    margin: 32px auto;
+    padding: 24px;
+    background: white;
+    border: 1px solid #dce3ea;
+    border-radius: 12px;
+}
+
+.claim-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 20px;
+}
+
+.claim-panel {
+    padding: 20px;
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+}
+
+.claim-panel h2 {
+    margin-top: 0;
+}
+
+@media (max-width: 760px) {
+    .claim-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.status-badge--pending {
+    background: #fff2cf;
+    color: #704600;
+}
+
+.status-badge--approved {
+    background: #dff5ea;
+    color: #145840;
+}
+
+.status-badge--rejected {
+    background: #fbe7e7;
+    color: #842d2d;
+}
+
+.claim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.decision-button {
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.decision-button--reject {
+    background: white;
+    border-color: #dce3ea;
+    color: #842d2d;
+}
+
+.decision-button--approve {
+    background: #14665a;
+    color: white;
+}
+
+.refund-queue {
+    list-style: none;
+    padding: 0;
+}
+
+.queue-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid #dce3ea;
+}
+
+.queue-row a {
+    color: #14665a;
+}
+
+.queue-claim {
+    font-weight: 700;
+}
+
+.queue-merchant {
+    margin-inline-start: 8px;
+}
+
+.queue-reason {
+    margin: 4px 0 0;
+}
