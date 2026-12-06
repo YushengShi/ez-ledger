@@ -47,3 +47,53 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.status-badge--pending {
+    background: #fff2cf;
+    color: #704600;
+}
+
+.status-badge--approved {
+    background: #dff5ea;
+    color: #145840;
+}
+
+.status-badge--rejected {
+    background: #fbe7e7;
+    color: #842d2d;
+}
+
+.claim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.decision-button {
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.decision-button--reject {
+    background: white;
+    border-color: #dce3ea;
+    color: #842d2d;
+}
+
+.decision-button--approve {
+    background: #14665a;
+    color: white;
+}
