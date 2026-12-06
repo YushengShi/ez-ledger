@@ -3,7 +3,7 @@ import json
 def build_evidence_packet(claim):
     payment = claim.payment
 
-    return {
+    packet = {
         "refund_claim": {
             "evidence_id": f"claim-{claim.pk}",
             "reason": claim.reason,
@@ -14,18 +14,34 @@ def build_evidence_packet(claim):
             "amount_cents": payment.amount_cents,
         },
     }
+    delivery = getattr(payment, "delivery_evidence", None)
+    if delivery is not None:
+        packet["delivery_evidence"] = {
+            "evidence_id": f"delivery-{delivery.pk}",
+            "merchant_note": delivery.merchant_note,
+        }
+
+    return packet
 
 def summarize_evidence(packet):
     claim = packet["refund_claim"]
     payment = packet["payment"]
     dollars, cents = divmod(payment["amount_cents"], 100)
 
-    return (
+    summary = (
         f'The customer gave this reason: "{claim["reason"]}" '
         f'[{claim["evidence_id"]}]. '
         f'The recorded payment was ${dollars}.{cents:02d} '
         f'to {payment["merchant_name"]} [{payment["evidence_id"]}].'
     )
+    delivery = packet.get("delivery_evidence")
+    if delivery is not None:
+        summary += (
+            f' The merchant recorded: "{delivery["merchant_note"]}" '
+            f'[{delivery["evidence_id"]}].'
+        )
+
+    return summary
 
 def build_investigation_prompt(packet):
     evidence = json.dumps(packet, indent=2)

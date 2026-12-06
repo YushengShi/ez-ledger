@@ -64,3 +64,12 @@ The payment record lists Maple Market and an amount of 1,205 cents. (payment-7)
 
 **Refund decision:** Left to the analyst.
 ```
+
+## Follow-up with merchant delivery evidence
+
+For claim #1, the customer reported non-delivery and the merchant recorded
+the order as delivered. Both summaries included the merchant note. Luna
+cited the delivery record and highlighted the missing photo, but left the
+analyst to infer the disagreement. This run verified that the new record
+reached the model. It did not demonstrate an advantage over the Python
+baseline.

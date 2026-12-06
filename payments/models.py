@@ -42,3 +42,11 @@ class Refund(models.Model):
         related_name="refund",
     )
     created_at = models.DateTimeField(auto_now_add=True)
+
+class DeliveryEvidence(models.Model):
+    payment = models.OneToOneField(
+        Payment,
+        on_delete=models.PROTECT,
+        related_name="delivery_evidence",
+    )
+    merchant_note = models.CharField(max_length=250)
