@@ -5,14 +5,19 @@
 {% block content %}
 <h1>Pending refund requests</h1>
 
-<ul>
+<ul class="refund-queue">
     {% for claim in claims %}
-    <li>
-        <a href="{% url 'refund_detail' claim_id=claim.pk %}">Claim #{{ claim.pk }}</a> &middot; {{ claim.payment.merchant_name }}
+    <li class="queue-row">
+        <div>
+            <a class="queue-claim" href="{% url 'refund_detail' claim_id=claim.pk %}">
+                Claim #{{ claim.pk }}
+            </a>
+            <span class="queue-merchant">{{ claim.payment.merchant_name }}</span>
+            <p class="queue-reason">{{ claim.reason }}</p>
+        </div>
         <a href="{% url 'receipt' payment_id=claim.payment_id %}">
             View payment #{{ claim.payment_id }}
         </a>
-        <p>{{ claim.reason }}</p>
     </li>
     {% empty %}
     <li>No pending refund requests.</li>

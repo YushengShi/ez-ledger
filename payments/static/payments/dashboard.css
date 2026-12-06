@@ -97,3 +97,34 @@ body {
     background: #14665a;
     color: white;
 }
+
+.refund-queue {
+    list-style: none;
+    padding: 0;
+}
+
+.queue-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid #dce3ea;
+}
+
+.queue-row a {
+    color: #14665a;
+}
+
+.queue-claim {
+    font-weight: 700;
+}
+
+.queue-merchant {
+    margin-inline-start: 8px;
+}
+
+.queue-reason {
+    margin: 4px 0 0;
+}
