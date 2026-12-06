@@ -66,6 +66,7 @@ def refund_detail(request, claim_id):
     return render(request, "payments/refund_detail.html", {
         "claim": claim,
         "investigation_summary": summary,
+        "saved_report": getattr(claim, "investigation_report", None),
     })
 
 @require_POST

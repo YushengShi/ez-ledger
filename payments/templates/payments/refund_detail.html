@@ -9,6 +9,13 @@
 <p>Reason: {{ claim.reason }}</p>
 <h2>Investigation summary</h2>
 <p>{{ investigation_summary }}</p>
+<h2>Saved AI investigation report</h2>
+{% if saved_report %}
+  <p>Model: {{ saved_report.model_name }}</p>
+  <div>{{ saved_report.report_text|linebreaksbr }}</div>
+{% else %}
+  <p>No saved AI report for this claim yet.</p>
+{% endif %}
 {% if claim.status == "pending" %}
     <form method="post" action="{% url 'reject_refund' claim_id=claim.pk %}">
         {% csrf_token %}
