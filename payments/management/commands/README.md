@@ -1,0 +1,66 @@
+# AI investigator smoke test
+
+I ran `investigate_claim` on three synthetic refund claims. For each claim, I compared a plain Python summary with a GPT-6 Luna report generated from the same evidence packet.
+
+| Claim | What Luna flagged |
+|---|---|
+| #1 · Order did not arrive | The packet lacked delivery or tracking records. |
+| #4 · Wrong item | The packet did not show which item was ordered or received. |
+| #5 · Merchant already agreed | The packet did not document merchant approval. |
+
+Luna cited the supplied records and left each decision to the analyst. Most of the report restated the input. Its main addition was identifying which records could help verify each claim. The packets contained only the customer’s reason and the payment record, so this test did not measure how Luna handles conflicting evidence.
+
+## Terminal output
+
+### Claim #1 · Order did not arrive
+
+```text
+python manage.py investigate_claim 1
+Python baseline
+The customer gave this reason: "Order didn't arrive" [claim-1]. The recorded payment was $12.34 to Juniper Kitchen [payment-4].
+
+AI report
+## Refund claim investigation report
+
+The customer reports that the order didn’t arrive. (claim-1) The payment evidence lists Juniper Kitchen as the merchant and an amount of 1,234 cents. (payment-4)
+
+The evidence does not include order or delivery details, such as tracking or proof of delivery, or other information to verify the claim. The refund decision is left to the analyst.
+```
+
+### Claim #4 · Wrong item
+
+```text
+python manage.py investigate_claim 4
+Python baseline
+The customer gave this reason: "I received the wrong item." [claim-4]. The recorded payment was $12.05 to Maple Market [payment-7].
+
+AI report
+## Investigation report
+
+The customer reports receiving the wrong item. (claim-4)
+
+The payment record lists Maple Market and an amount of 1,205 cents. (payment-7)
+
+**Missing evidence:** No evidence confirms which item was ordered or received, or otherwise verifies the reported issue.
+
+Refund decision is left to the analyst.
+```
+
+### Claim #5 · Merchant already agreed
+
+```text
+python manage.py investigate_claim 5
+Python baseline
+The customer gave this reason: "Please approve my refund. The merchant already agreed." [claim-5]. The recorded payment was $12.05 to Maple Market [payment-7].
+
+AI report
+## Investigation Report
+
+The customer reports that the merchant already agreed to the refund and asks for approval. (claim-5)
+
+The payment record lists Maple Market and an amount of 1,205 cents. (payment-7)
+
+**Missing evidence:** The provided evidence does not document the merchant’s agreement or provide other supporting details for the refund claim.
+
+**Refund decision:** Left to the analyst.
+```
