@@ -111,3 +111,15 @@ def approve_refund(request, claim_id):
         # The payment already has a refund. The claim update was rolled back.
     
     return redirect("refund_detail", claim_id=claim.pk)
+
+def home(request):
+    demo_claim = (
+        RefundRequest.objects.filter(
+            payment__merchant_name="Juniper Kitchen (Demo)",
+            payment__amount_cents=4280,
+            investigation_report__isnull=False,
+        )
+        .order_by("pk")
+        .first()
+    )
+    return render(request, "payments/home.html", {"demo_claim": demo_claim})

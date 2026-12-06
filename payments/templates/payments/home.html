@@ -1,0 +1,20 @@
+{% extends "payments/base.html" %}
+
+{% block title %}EZ Ledger Sandbox{% endblock %}
+
+{% block content %}
+    <h1>Review a simulated refund</h1>
+    <p>Inspect the payment, compare the evidence, and record a demo decision.</p>
+
+    {% if demo_claim %}
+        <p>
+            <a href="{% url 'refund_detail' claim_id=demo_claim.pk %}">
+                Try a sample case
+            </a>
+        </p>
+    {% else %}
+        <p>Run <code>python manage.py seed_demo</code> to create a sample case.</p>
+    {% endif %}
+
+    <p><a href="{% url 'refund_queue' %}">Open refund queue</a></p>
+{% endblock %}
