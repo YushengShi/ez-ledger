@@ -16,18 +16,25 @@
             {{ message }}
         </p>
         {% endfor %}
-        <p>Merchant: {{ claim.payment.merchant_name }}</p>
-        <p>Status: {{ claim.get_status_display }}</p>
-        <p>Reason: {{ claim.reason }}</p>
-        <h2>Investigation summary</h2>
-        <p>{{ investigation_summary }}</p>
-        <h2>Saved AI investigation report</h2>
-        {% if saved_report %}
-        <p>Model: {{ saved_report.model_name }}</p>
-        <div>{{ saved_report.report_text|linebreaksbr }}</div>
-        {% else %}
-        <p>No saved AI report for this claim yet.</p>
-        {% endif %}
+        <div class="claim-columns">
+            <section class="claim-panel">
+                <p>Merchant: {{ claim.payment.merchant_name }}</p>
+                <p>Status: {{ claim.get_status_display }}</p>
+                <p>Reason: {{ claim.reason }}</p>
+                <h2>Investigation summary</h2>
+                <p>{{ investigation_summary }}</p>
+            </section>
+            <section class="claim-panel">
+                <h2>Saved AI investigation report</h2>
+                {% if saved_report %}
+                <p>Model: {{ saved_report.model_name }}</p>
+                <div>{{ saved_report.report_text|linebreaksbr }}</div>
+                {% else %}
+            
+                <p>No saved AI report for this claim yet.</p>
+                {% endif %}
+            </section>
+        </div>
         {% if claim.status == "pending" %}
             <form method="post" action="{% url 'reject_refund' claim_id=claim.pk %}">
                 {% csrf_token %}

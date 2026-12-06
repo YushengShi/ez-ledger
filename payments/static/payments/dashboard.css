@@ -18,10 +18,32 @@ body {
 }
 
 .claim-page {
-    width: min(960px, calc(100% - 32px));
+    width: min(1200px, calc(100% - 32px));
     margin: 32px auto;
     padding: 24px;
     background: white;
     border: 1px solid #dce3ea;
     border-radius: 12px;
+}
+
+.claim-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 20px;
+}
+
+.claim-panel {
+    padding: 20px;
+    border: 1px solid #dce3ea;
+    border-radius: 8px;
+}
+
+.claim-panel h2 {
+    margin-top: 0;
+}
+
+@media (max-width: 760px) {
+    .claim-columns {
+        grid-template-columns: 1fr;
+    }
 }
