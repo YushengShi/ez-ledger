@@ -1,33 +1,48 @@
-<h1>Refund Claim #{{ claim.pk }}</h1>
-{% for message in messages %}
-  <p role="status">
-    {{ message }}
-  </p>
-{% endfor %}
-<p>Merchant: {{ claim.payment.merchant_name }}</p>
-<p>Status: {{ claim.get_status_display }}</p>
-<p>Reason: {{ claim.reason }}</p>
-<h2>Investigation summary</h2>
-<p>{{ investigation_summary }}</p>
-<h2>Saved AI investigation report</h2>
-{% if saved_report %}
-  <p>Model: {{ saved_report.model_name }}</p>
-  <div>{{ saved_report.report_text|linebreaksbr }}</div>
-{% else %}
-  <p>No saved AI report for this claim yet.</p>
-{% endif %}
-{% if claim.status == "pending" %}
-    <form method="post" action="{% url 'reject_refund' claim_id=claim.pk %}">
-        {% csrf_token %}
-        <button type="submit">Reject claim</button>
-    </form>
-    <form method="post" action="{% url 'approve_refund' claim_id=claim.pk %}">
-        {% csrf_token %}
-        <button type="submit">Approve simulated refund</button>
-    </form>
-{% endif %}
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Refund claim #{{ claim.pk }} · EZ Ledger</title>
+    <link rel="stylesheet" href="{% static 'payments/dashboard.css' %}">
+</head>
+<body>
+    <header class="dashboard-header">EZ Ledger Sandbox</header>
+    <main class="claim-page">
+        <h1>Refund Claim #{{ claim.pk }}</h1>
+        {% for message in messages %}
+        <p role="status">
+            {{ message }}
+        </p>
+        {% endfor %}
+        <p>Merchant: {{ claim.payment.merchant_name }}</p>
+        <p>Status: {{ claim.get_status_display }}</p>
+        <p>Reason: {{ claim.reason }}</p>
+        <h2>Investigation summary</h2>
+        <p>{{ investigation_summary }}</p>
+        <h2>Saved AI investigation report</h2>
+        {% if saved_report %}
+        <p>Model: {{ saved_report.model_name }}</p>
+        <div>{{ saved_report.report_text|linebreaksbr }}</div>
+        {% else %}
+        <p>No saved AI report for this claim yet.</p>
+        {% endif %}
+        {% if claim.status == "pending" %}
+            <form method="post" action="{% url 'reject_refund' claim_id=claim.pk %}">
+                {% csrf_token %}
+                <button type="submit">Reject claim</button>
+            </form>
+            <form method="post" action="{% url 'approve_refund' claim_id=claim.pk %}">
+                {% csrf_token %}
+                <button type="submit">Approve simulated refund</button>
+            </form>
+        {% endif %}
 
-<a href="{% url 'receipt' payment_id=claim.payment_id %}">
-    View payment #{{ claim.payment_id }}
-</a>
-<a href="{% url 'refund_queue' %}">Back to refund queue</a>
+        <a href="{% url 'receipt' payment_id=claim.payment_id %}">
+            View payment #{{ claim.payment_id }}
+        </a>
+        <a href="{% url 'refund_queue' %}">Back to refund queue</a>
+    </main>
+</body>
+</html>

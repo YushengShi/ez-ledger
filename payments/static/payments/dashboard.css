@@ -1,0 +1,27 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #172536;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+.dashboard-header {
+    padding: 16px 24px;
+    background: #142437;
+    color: white;
+    font-weight: 700;
+}
+
+.claim-page {
+    width: min(960px, calc(100% - 32px));
+    margin: 32px auto;
+    padding: 24px;
+    background: white;
+    border: 1px solid #dce3ea;
+    border-radius: 12px;
+}
