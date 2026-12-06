@@ -33,7 +33,7 @@
                 <h2>Saved AI investigation report</h2>
                 {% if saved_report %}
                 <p>Model: {{ saved_report.model_name }}</p>
-                <div>{{ saved_report.report_text|linebreaksbr }}</div>
+                <div class="report-body">{{ report_html }}</div>
                 {% else %}
             
                 <p>No saved AI report for this claim yet.</p>

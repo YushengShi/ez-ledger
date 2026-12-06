@@ -2,9 +2,14 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.db import IntegrityError, transaction
 from django.contrib import messages
+from django.utils.safestring import mark_safe
+from markdown_it import MarkdownIt
 from .forms import CheckoutForm, RefundRequestForm
 from .models import Payment, RefundRequest, Refund
 from .investigation import build_evidence_packet, summarize_evidence
+
+report_markdown = MarkdownIt("js-default").disable(["link", "image", "autolink"])
+
 # Create your views here.
 
 def checkout(request):
@@ -63,10 +68,16 @@ def refund_detail(request, claim_id):
     packet = build_evidence_packet(claim)
     summary = summarize_evidence(packet)
 
+    saved_report = getattr(claim, "investigation_report", None)
+    report_html = ""
+    if saved_report is not None:
+        report_html = mark_safe(report_markdown.render(saved_report.report_text))
+
     return render(request, "payments/refund_detail.html", {
         "claim": claim,
         "investigation_summary": summary,
-        "saved_report": getattr(claim, "investigation_report", None),
+        "saved_report": saved_report,
+        "report_html": report_html,
     })
 
 @require_POST
