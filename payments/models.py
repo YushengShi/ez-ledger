@@ -50,3 +50,13 @@ class DeliveryEvidence(models.Model):
         related_name="delivery_evidence",
     )
     merchant_note = models.CharField(max_length=250)
+
+class InvestigationReport(models.Model):
+    claim = models.OneToOneField(
+        RefundRequest,
+        on_delete=models.CASCADE,
+        related_name="investigation_report",
+    )
+    model_name = models.CharField(max_length=100)
+    report_text = models.TextField()
+    generated_at = models.DateTimeField(auto_now=True)
