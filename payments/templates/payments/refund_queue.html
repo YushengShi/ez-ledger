@@ -1,5 +1,9 @@
-<h1>EZ Ledger Sandbox</h1>
-<h2>Pending refund requests</h2>
+{% extends "payments/base.html" %}
+
+{% block title %}Refund queue · EZ Ledger{% endblock %}
+
+{% block content %}
+<h1>Pending refund requests</h1>
 
 <ul>
     {% for claim in claims %}
@@ -14,3 +18,4 @@
     <li>No pending refund requests.</li>
     {% endfor %}
 </ul>
+{% endblock %}
