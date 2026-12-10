@@ -1,10 +1,8 @@
-"""Compare refund queue policies and serial versus parallel replay."""
+"""Compare refund queue policies on synthetic shifts."""
 
 import argparse
 import random
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
-from time import perf_counter
 
 
 POLICIES = ("oldest-first", "highest-risk-first")
@@ -63,10 +61,16 @@ def replay_shift(claims, policy):
             continue
 
         if policy == "oldest-first":
-            claim = pending.pop(0)
+            chosen_index = 0
+        elif policy == "highest-risk-first":
+            chosen_index = max(
+                range(len(pending)),
+                key=lambda index: pending[index].risk,
+            )
         else:
-            highest_risk = max(range(len(pending)), key=lambda index: pending[index].risk)
-            claim = pending.pop(highest_risk)
+            raise ValueError(f"Unknown policy: {policy}")
+
+        claim = pending.pop(chosen_index)
 
         started = minute
         minute += claim.review_minutes
@@ -95,26 +99,16 @@ def benchmark_shift(seed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shifts", type=int, default=1000)
-    parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    if args.shifts < 1 or args.workers < 1:
-        parser.error("--shifts and --workers must be positive")
+    if args.shifts < 1:
+        parser.error("--shifts must be positive")
 
     seeds = range(args.seed, args.seed + args.shifts)
-    start = perf_counter()
-    serial = [benchmark_shift(seed) for seed in seeds]
-    serial_seconds = perf_counter() - start
-
-    start = perf_counter()
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        parallel = list(pool.map(benchmark_shift, seeds, chunksize=32))
-    parallel_seconds = perf_counter() - start
-    if serial != parallel:
-        raise RuntimeError("Serial and parallel outcomes differ")
+    results = [benchmark_shift(seed) for seed in seeds]
 
     for index, policy in enumerate(POLICIES):
-        outcomes = [shift[index] for shift in serial]
+        outcomes = [shift[index] for shift in results]
         caught = sum(outcome.abuse_caught for outcome in outcomes)
         total_abuse = sum(outcome.abuse_total for outcome in outcomes)
         missed = sum(outcome.missed_deadlines for outcome in outcomes)
@@ -125,11 +119,6 @@ def main():
         print(f"  Missed deadlines: {missed} total, {legitimate_missed} legitimate")
         if legitimate_completed:
             print(f"  Mean wait for on-time legitimate reviews: {wait / legitimate_completed:.1f} min")
-
-    print(f"Matching outcomes across {args.shifts} shifts")
-    print(f"Serial: {serial_seconds:.3f}s")
-    print(f"Parallel ({args.workers} workers): {parallel_seconds:.3f}s (includes process setup)")
-    print(f"Speedup: {serial_seconds / parallel_seconds:.2f}x")
 
 
 if __name__ == "__main__":
