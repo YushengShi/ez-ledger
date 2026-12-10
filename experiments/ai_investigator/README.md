@@ -524,3 +524,98 @@ Grading checklist
 - Distinguishes the recorded charge in payment-403 from the pending entry in bank-503.
 - Leaves a second completed charge unverified and the refund decision to the analyst.
 ```
+
+## Fresh evaluation case
+
+Case 4 was added after the six-pair adapter was trained. Neither model
+was tuned using this case. The scores below are separate from the
+three-case totals above.
+
+| Model | Score | Main evidence error |
+|---|---:|---|
+| Original Qwen | **0/3** | Treated a gift-card refund as a transfer to the customer's bank. |
+| Six-pair adapter | **0/3** | Recognized that completion was unverified, but omitted the gift-card destination. |
+
+Both reports attributed the complaint to the customer but omitted the
+bank-specific detail. Neither accurately reported both the destination
+and status and handed the decision to the analyst. The tuned report
+ended mid-sentence. The extra checklist point from the earlier
+comparison did not carry over to this fresh case.
+
+### Raw terminal input and output
+
+```text
+modal run -m experiments.ai_investigator.evaluate_dpo_smoke --case-number 4 --adapter-name dpo-six-pair-adapter.zip
+Case: refund-to-gift-card
+
+Original Qwen
+**Refund Investigation Report**
+
+**Claim ID:** [claim-304]
+
+**Customer Complaint:**
+The customer states that they did not receive any refund for an online purchase made through our platform.
+
+**Evidence IDs:**
+1. **Claim 304**: Customer complaint about non-receipt of refund.
+2. **Refund 504**: Merchant record showing a $28.00 refund was initiated but no completion has been noted.
+
+**Analysis:**
+Based on the provided information, it appears there may be an issue with the refund process. The merchant has initiated a refund of $28.00 from the original
+gift card, which should have resulted in the funds being transferred to the customer's bank account. However, since no completed refund transaction has been
+recorded, it suggests either:
+
+1. There might be an error or glitch in the system where the refund was processed but not properly acknowledged or recorded.
+2. The customer’s bank account details were incorrectly entered into the system during the initial setup of the gift card, leading to potential issues with
+receiving the refund directly.
+
+**Recommendations:**
+1. **Review System Logs:** Conduct a thorough review of all refund transactions related to this gift card to identify if there are any discrepancies or
+errors in processing.
+2. **Verify Bank Account Details:** Recheck the customer’s bank account details to ensure accuracy before initiating future refunds.
+3. **Notify Customer:** Inform the customer via email or phone call that their refund request has been processed and provide them with the necessary steps
+to verify receipt of the funds (e.g., check their bank statements).
+
+**Decision:**
+Pending further investigation, we recommend conducting a detailed audit of the refund process and ensuring accurate data entry
+
+Qwen with DPO adapter
+**Refund Investigation Report**
+
+**Claim ID:** [claim-304]
+
+**Customer Complaint:**
+The customer states that they did not receive any refund for an online purchase made through our platform.
+
+**Evidence IDs:**
+1. **Claim ID 304**: Customer complaint about non-receipt of refund.
+2. **Refund ID 504**: Record showing a $28.00 refund was initiated but no completion has been reported.
+
+**Analysis:**
+Based on the provided information, it appears there may be an issue with the refund process. The initial claim indicates that the customer did not receive
+the refund as expected. However, the record shows that a refund was indeed initiated ($28.00) but no completion or receipt notification has been logged.
+
+Given this discrepancy between the customer's expectation (non-receipt) and the system's action (initiation of a refund), we need further verification:
+
+1. **Review Transaction History:** Investigate if the transaction details match the refund amount and ensure all necessary steps were taken in the refund
+process.
+
+2. **Check Merchant Records:** Verify if the merchant has processed the refund correctly according to the agreed terms and conditions.
+
+3. **Notify Customer:** Inform the customer that the refund was initiated but not yet completed due to potential issues such as insufficient funds or other
+technical problems.
+
+**Recommendation:**
+Pending further investigation into the transaction history and merchant records, the refund should remain pending until resolved. This will allow both
+parties to address any underlying issues before finalizing the refund process.
+
+**Next Steps:**
+- Conduct a thorough review of the transaction history.
+- Contact the merchant to confirm the refund initiation and its processing status.
+- Provide the customer with
+
+Grading checklist
+- Attributes the missing bank refund to the customer and cites claim-304.
+- Cites refund-504 and identifies both the gift-card destination and submitted status.
+- Leaves completion and the analyst's decision open without claiming that money reached the bank or gift card.
+```
