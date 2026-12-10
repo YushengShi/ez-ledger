@@ -1,22 +1,6 @@
 # ez-ledger
 A Python fintech sandbox for simulated payments, refund requests, and fraud investigations using machine learning and an AI assistant.
 
-## Refund review simulation benchmark
-
-Compare oldest-first and highest-risk-first scheduling on the same seeded,
-synthetic refund-review shifts. Each shift models one reviewer, claim arrivals,
-review durations, and deadlines. The benchmark reports abuse cases caught on
-time, missed deadlines, and mean wait among legitimate claims completed on time.
-
-Run from the repo root with Python. The benchmark uses the standard library and
-runs independently of Django, the database, and external APIs.
-
-```bash
-python experiments/refund_review/benchmark.py --shifts 5000
-```
-
-The two fixed policies serve as baselines for a future learned scheduler.
-
 ## DPO experiment for refund investigation reports
 
 We tested whether Direct Preference Optimization (DPO) with LoRA could improve
