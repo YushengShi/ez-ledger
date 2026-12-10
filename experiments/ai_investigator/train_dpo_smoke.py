@@ -56,7 +56,7 @@ def train_on_gpu(pairs):
             ),
             args=DPOConfig(
                 output_dir=str(work / "training"),
-                max_steps=3,
+                max_steps=6,
                 per_device_train_batch_size=1,
                 max_length=512,
                 learning_rate=5e-5,
@@ -85,6 +85,6 @@ def main():
     pairs = load_preferences(directory / "preferences.jsonl")
     archive = train_on_gpu.remote(pairs)
 
-    output = directory / "dpo-smoke-adapter.zip"
+    output = directory / "dpo-six-pair-adapter.zip"
     output.write_bytes(archive)
     print(f"saved adapter to {output}")

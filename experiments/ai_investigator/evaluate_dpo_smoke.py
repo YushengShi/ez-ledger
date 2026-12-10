@@ -46,7 +46,7 @@ def compare_reports(prompt, adapter_zip):
         return original, generate_report(tuned)
 
 @app.local_entrypoint()
-def main(case_number: int = 1):
+def main(case_number: int = 1, adapter_name: str = "dpo-smoke-adapter.zip"):
     directory = Path(__file__).resolve().parent
     lines = (directory / "eval_cases.jsonl").read_text(encoding="utf-8").splitlines()
 
@@ -54,7 +54,7 @@ def main(case_number: int = 1):
         raise ValueError(f"Case number must be between 1 and {len(lines)}.")
 
     case = json.loads(lines[case_number-1])
-    archive = (directory / "dpo-smoke-adapter.zip").read_bytes()
+    archive = (directory / adapter_name).read_bytes()
 
     original, tuned = compare_reports.remote(case["prompt"], archive)
     print(f"Case: {case['case_id']}")
